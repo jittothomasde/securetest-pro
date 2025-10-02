@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureTest Pro - Advanced Fuzz Testing Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --accent-color: #0ea5e9;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-top: 80px; /* Account for fixed navbar */
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem 0;
+            height: 80px;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand i {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem !important;
+            border-radius: var(--radius-md);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        /* Main Container */
+        .main-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            margin: 2rem auto;
+            max-width: 1200px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        /* Card Styles */
+        .section-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem;
+        }
+
+        .card-header-custom h4 {
+            margin: 0;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-header-custom i {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .card-body-custom {
+            padding: 2rem;
+        }
+
+        /* Form Styles */
+        .form-label {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--light-color);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: white;
+        }
+
+        /* Button Styles */
+        .btn {
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
+        }
+
+        /* Test Result Styles */
+        .test-result {
+            border-left: 4px solid var(--border-color);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: var(--radius-md);
+            background: var(--light-color);
+            transition: all 0.3s ease;
+        }
+
+        .test-result:hover {
+            transform: translateX(4px);
+        }
+
+        .test-result.vulnerable {
+            border-left-color: var(--danger-color);
+            background: #fef2f2;
+        }
+
+        .test-result.safe {
+            border-left-color: var(--success-color);
+            background: #f0fdf4;
+        }
+
+        .vulnerability-card {
+            border: 2px solid var(--danger-color);
+            border-radius: var(--radius-lg);
+        }
+
+        .summary-card {
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+        }
+
+        /* Statistics Cards */
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        /* Alert Styles */
+        .alert {
+            border-radius: var(--radius-md);
+            border: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Loading Spinner */
+        .loading-container {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner-custom {
+            width: 3rem;
+            height: 3rem;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .main-container {
+                margin: 1rem;
+                border-radius: var(--radius-md);
+            }
+            
+            .card-body-custom {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Navigation Indicators */
+        .nav-indicator {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt"></i>
+                SecureTest Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="#login">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                    <a class="nav-link" href="#submit">
+                        <i class="fas fa-envelope"></i> Contact
+                    </a>
+                    <a class="nav-link" href="#results">
+                        <i class="fas fa-bug"></i> Security Test
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Navigation Indicators -->
+    <div class="nav-indicator d-none d-lg-block">
+        <div class="nav-dot active" data-target="#hero"></div>
+        <div class="nav-dot" data-target="#login"></div>
+        <div class="nav-dot" data-target="#submit"></div>
+        <div class="nav-dot" data-target="#results"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">
+                <i class="fas fa-shield-alt"></i>
+                Advanced Security Testing Platform
+            </h1>
+            <p class="hero-subtitle">
+                Professional-grade fuzz testing and vulnerability assessment tools
+                <br>
+                Secure your applications with comprehensive security analysis
+            </p>
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-number text-warning">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <div class="stat-label">Vulnerability Detection</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-number text-primary">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="stat-label">Fast Testing</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-number text-success">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="stat-label">Secure Analysis</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-number text-info">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-label">Detailed Reports</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="main-container">
+        <div class="container-fluid p-0">
+            <!-- Login Section -->
+            <section id="login" class="p-4">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 col-md-8">
+                        <div class="section-card">
+                            <div class="card-header-custom">
+                                <h4>
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    Secure Authentication
+                                </h4>
+                            </div>
+                            <div class="card-body-custom">
+                                <p class="text-muted mb-4">
+                                    Test your authentication system for security vulnerabilities
+                                </p>
+                                <form id="loginForm">
+                                    <div class="mb-4">
+                                        <label for="username" class="form-label">
+                                            <i class="fas fa-user me-2"></i>Username
+                                        </label>
+                                        <input type="text" class="form-control" id="username" 
+                                               placeholder="Enter your username" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="password" class="form-label">
+                                            <i class="fas fa-lock me-2"></i>Password
+                                        </label>
+                                        <input type="password" class="form-control" id="password" 
+                                               placeholder="Enter your password" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fas fa-sign-in-alt"></i>
+                                        Sign In
+                                    </button>
+                                </form>
+                                <div id="loginResult" class="mt-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit Form Section -->
+            <section id="submit" class="p-4">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="section-card">
+                            <div class="card-header-custom">
+                                <h4>
+                                    <i class="fas fa-envelope"></i>
+                                    Contact Form Testing
+                                </h4>
+                            </div>
+                            <div class="card-body-custom">
+                                <p class="text-muted mb-4">
+                                    Submit data to test form validation and input sanitization
+                                </p>
+                                <form id="submitForm">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-4">
+                                                <label for="name" class="form-label">
+                                                    <i class="fas fa-user me-2"></i>Full Name
+                                                </label>
+                                                <input type="text" class="form-control" id="name" 
+                                                       placeholder="Enter your full name" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-4">
+                                                <label for="email" class="form-label">
+                                                    <i class="fas fa-envelope me-2"></i>Email Address
+                                                </label>
+                                                <input type="email" class="form-control" id="email" 
+                                                       placeholder="Enter your email" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="message" class="form-label">
+                                            <i class="fas fa-comment me-2"></i>Message
+                                        </label>
+                                        <textarea class="form-control" id="message" rows="5" 
+                                                  placeholder="Enter your message here..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-paper-plane"></i>
+                                        Send Message
+                                    </button>
+                                </form>
+                                <div id="submitResult" class="mt-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fuzz Testing Section -->
+            <section id="results" class="p-4">
+                <div class="section-card">
+                    <div class="card-header-custom">
+                        <h4>
+                            <i class="fas fa-bug"></i>
+                            Security Vulnerability Assessment
+                        </h4>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="row align-items-center mb-4">
+                            <div class="col-md-8">
+                                <p class="text-muted mb-0">
+                                    Comprehensive security testing using advanced fuzzing techniques to identify potential vulnerabilities in your application endpoints.
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button id="runFuzzTest" class="btn btn-warning">
+                                    <i class="fas fa-play"></i>
+                                    Start Security Scan
+                                </button>
+                            </div>
+                        </div>
+                        <div id="fuzzResults"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 100; // Account for fixed navbar
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navigation indicators
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                const target = document.querySelector(this.getAttribute('data-target'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 100; // Account for fixed navbar
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Update active navigation dot on scroll
+        window.addEventListener('scroll', function() {
+            const sections = ['#hero', '#login', '#submit', '#results'];
+            const navDots = document.querySelectorAll('.nav-dot');
+            
+            let current = '';
+            sections.forEach(section => {
+                const element = document.querySelector(section);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top <= 120) { // Account for navbar height
+                        current = section;
+                    }
+                }
+            });
+            
+            navDots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (sections[index] === current) {
+                    dot.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-paper-plane"></i> Submit
+                                </button>
+                            </form>
+                            <div id="submitResult" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fuzz Testing Section -->
+        <section id="results">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-bug"></i> Fuzz Testing</h4>
+                        </div>
+                        <div class="card-body">
+                            <button id="runFuzzTest" class="btn btn-warning mb-3">
+                                <i class="fas fa-play"></i> Run Fuzz Test
+                            </button>
+                            <div id="fuzzResults"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
