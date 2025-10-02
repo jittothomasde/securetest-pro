@@ -27,7 +27,7 @@ A professional-grade web application for security vulnerability assessment and f
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/securetest-pro.git
+   git clone https://github.com/jittothomasde/securetest-pro.git
    cd securetest-pro
    ```
 
@@ -116,9 +116,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👨‍💻 Author
 
-**Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
+**Jitto Thomas**
+- GitHub: [@jittothomasde](https://github.com/jittothomasde)
+- Email: jittothomasde@gmail.com
 
 ## 🙏 Acknowledgments
 
